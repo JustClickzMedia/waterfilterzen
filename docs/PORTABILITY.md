@@ -78,11 +78,11 @@ Some dependencies are deliberate and are not about hosting. Each has a documente
 | AI/OCR provider                    | Document reading                           | Behind a provider interface (`OcrProvider`)                                                                                                 |
 | Domain registrar / DNS             | Required somewhere                         | Domains can be transferred; DNS records are documented                                                                                      |
 
-## 7. This app: affiliate-engine (WaterFilterZen)
+## 7. This app: waterfilterzen
 
 - **Shape:** one Next.js 16 app (`output: "standalone"`), one site per build chosen by `NEXT_PUBLIC_SITE_ID`. Content is Markdoc/YAML files in `sites/<id>/content`, shipped with the server via `outputFileTracingIncludes`.
 - **Runs as:** `node .next/standalone/server.js` (after copying `.next/static` and `public`), or the `Dockerfile`. Health: `GET /api/health/`.
-- **No database.** No Supabase, no Stripe. State lives in Git (content) and in each instance's memory: the Creators API cache (1 hour) and daily call count (`src/engine/product-data`).
+- **No database.** No Supabase, no Stripe. State lives in Git (content) and in each instance's memory: the Amazon, eBay and Walmart API caches (1 hour), the eBay token and the daily call counts (`src/engine/product-data`).
 - **Region:** none required (no database). Amazon's Creators API for amazon.com signs in at `api.amazon.com` (credential version 3.1); a US region keeps those calls short.
 - **Hosting:** Vercel, project `massagechairszen` in team Just Clickz Media (deployed 2026-11-24 from `main`; live at https://www.massagechairszen.com, `massagechairszen.com` 308-redirects to `www`, same layout as Kelviz). Settings: `NEXT_PUBLIC_SITE_ID`, `NEXT_PUBLIC_SITE_URL`. Vercel builds with its own Next.js support; nothing in code depends on it, and the `Dockerfile` / standalone build stay the exit path. DNS at GoDaddy: `A @ 216.198.79.1`, `CNAME www` → the target Vercel shows under Domains. The team is on the free Hobby plan (owner's decision 2026-11-24, same as Kelviz and Riydez); Vercel's terms limit Hobby to non-commercial use.
 - **Verified targets:** standalone Node build run locally 2026-11-23 (health, pages, headers checked). Docker image not built locally (no Docker in the build environment); CI `container` job covers it.
@@ -93,7 +93,7 @@ Some dependencies are deliberate and are not about hosting. Each has a documente
 | Item | Why it matters | Exit path / fix |
 | --- | --- | --- |
 | Keystatic GitHub mode needs a GitHub App and `/api/keystatic` routes | Live-site editing depends on Keystatic + GitHub | Content stays plain files in Git; any editor (or a text editor) can change them |
-| In-memory Creators API cache and daily call count | With more than one instance (or site) each keeps its own count and cache | Set `AMAZON_CREATORS_DAILY_BUDGET` per instance so the total stays under Amazon's limit; move both to a shared store (Postgres/Redis) behind `src/engine/product-data` before scaling out |
+| In-memory retailer API caches (Amazon, eBay, Walmart) and daily call counts | With more than one instance (or site) each keeps its own count and cache | Set `AMAZON_CREATORS_DAILY_BUDGET`, `EBAY_DAILY_BUDGET` and `WALMART_DAILY_BUDGET` per instance so the total stays under Amazon's limit; move both to a shared store (Postgres/Redis) behind `src/engine/product-data` before scaling out |
 | Microsoft Clarity (consent-gated, client-side only) | Heatmaps and recordings depend on Clarity's script | One module (`src/engine/tracking/clarity.ts`) and one env var (`NEXT_PUBLIC_CLARITY_ID`); empty = off. Events go through `src/engine/tracking/events.ts`, so another heatmap tool is a one-file swap |
 | AWeber (email sign-up) | Subscribers live in AWeber | Form is plain HTML in `EmailSignupForm.tsx` behind `NEXT_PUBLIC_AWEBER_LIST_NAME`; AWeber exports subscribers as CSV, and any provider with an HTML form endpoint can replace it |
 | Meta Pixel (consent-gated, client-side only) | Ad measurement depends on Meta's script | Behind one module (`src/engine/tracking/meta-pixel.ts`) and one env var (`NEXT_PUBLIC_META_PIXEL_ID`); empty = off, nothing else changes |

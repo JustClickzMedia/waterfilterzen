@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getSite, absoluteUrl } from "@/engine/site.ts";
 import { getGuide, getGuideBody, getGuides, getPageBody, getPages, type Guide } from "@/engine/content.ts";
-import { getLiveOffers, searchLiveItems } from "@/engine/product-data/index.ts";
-import { AmazonMatches } from "@/engine/components/AmazonMatches.tsx";
-import type { LiveItem, LiveOffer } from "@/engine/types.ts";
+import { getLiveOffers } from "@/engine/product-data/index.ts";
+import { searchAllRetailers } from "@/engine/product-data/listings.ts";
+import { RETAILER_NAMES, joinNames } from "@/engine/retailers.ts";
+import { RetailerMatches } from "@/engine/components/RetailerMatches.tsx";
+import type { Listing, LiveOffer } from "@/engine/types.ts";
 import { guideSchemas } from "@/engine/schema.ts";
 import { JsonLd } from "@/engine/components/JsonLd.tsx";
 import { MarkdocContent, bodyHeadings } from "@/engine/components/Markdoc.tsx";
@@ -79,6 +81,7 @@ async function GuidePage({ guide }: { guide: Guide }) {
   const offers = await getLiveOffers(asins);
   const related = relatedGuides(guide, all);
   const matches = await guideMatches(guide, offers);
+  const storeNames = [...new Set(matches.map((m) => RETAILER_NAMES[m.retailer]))];
 
   return (
     <>
@@ -111,7 +114,7 @@ async function GuidePage({ guide }: { guide: Guide }) {
 
           {guide.conditionPage && site.medical.enabled ? (
             <aside className={cx(notice, reading, "wide:max-w-none")} aria-labelledby="medical-heading">
-              <h2 id="medical-heading">Before you buy: medical note</h2>
+              <h2 id="medical-heading">Before you buy: test your water</h2>
               <ul>
                 {site.medical.pageNotes.map((n) => (
                   <li key={n}>{n}</li>
@@ -122,10 +125,11 @@ async function GuidePage({ guide }: { guide: Guide }) {
 
           <div className={cx(reading, "wide:max-w-none")}>
             <PickCards guide={guide} offers={offers} />
-            <AmazonMatches
-              items={matches}
-              heading={guide.mode === "criteria" ? "Systems that match right now on Amazon" : "More current matches on Amazon"}
-              intro="Amazon's current in-stock results for this guide's criteria, refreshed at least hourly. We have not reviewed these systems, so check the certifications, flow rate, port size and return policy on the listing before you buy."
+            <RetailerMatches
+              listings={matches}
+              placement="guide-matches"
+              heading={guide.mode === "criteria" ? `Systems that match right now on ${joinNames(storeNames, "and")}` : `More current listings on ${joinNames(storeNames, "and")}`}
+              intro="Each store's current results for this guide's criteria, refreshed at least hourly. We have not reviewed these systems, so check the certifications, flow rate, port size, condition and return policy on the listing before you buy."
             />
             <div className="prose">
               <MarkdocContent node={body} />
@@ -189,24 +193,25 @@ function formatDate(iso: string): string {
 }
 
 /**
- * Current Amazon matches for a guide, from its criteria. "criteria": the matches are the list.
- * "criteria_with_fallback": your in-stock picks come first; matches fill up to the count.
- * Never repeats a system that is already one of your picks.
+ * Current listings for a guide from all three stores at once (searchAllRetailers returns one merged result).
+ * "criteria": the listings are the list. "criteria_with_fallback": your in-stock picks come first; listings
+ * fill up to the count. Never repeats a system that is already one of your picks.
  */
-async function guideMatches(guide: Guide, offers: Map<string, LiveOffer>): Promise<LiveItem[]> {
+async function guideMatches(guide: Guide, offers: Map<string, LiveOffer>): Promise<Listing[]> {
   if (guide.mode === "manual") return [];
   const want = Math.min(10, Math.max(1, guide.criteria.count ?? 8));
   const shown = usablePicks(guide, offers);
   const room = guide.mode === "criteria" ? want : want - shown.length;
   if (room <= 0) return [];
-  const items = await searchLiveItems({
+  const result = await searchAllRetailers({
     keywords: guide.criteria.keywords,
     brand: guide.criteria.brand || null,
     minPriceUsd: guide.criteria.minPrice,
     maxPriceUsd: guide.criteria.maxPrice,
     minRating: guide.criteria.minRating,
     count: want,
+    limit: want * 3,
   });
   const taken = new Set(shown.map((p) => p.product.asin));
-  return items.filter((i) => !taken.has(i.asin)).slice(0, room);
+  return result.listings.filter((l) => !(l.retailer === "amazon" && taken.has(l.id))).slice(0, room);
 }

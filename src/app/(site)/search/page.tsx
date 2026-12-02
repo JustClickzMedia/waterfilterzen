@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getSite } from "@/engine/site.ts";
 import { getGuidePlainText, getGuides, getProducts, type Product } from "@/engine/content.ts";
 import { amazonSearchUrl } from "@/engine/affiliate.ts";
+import { searchAllRetailers } from "@/engine/product-data/listings.ts";
+import { RetailerMatches } from "@/engine/components/RetailerMatches.tsx";
 import { enabledRetailers, RETAILER_NAMES } from "@/engine/retailers.ts";
 import { pickAllowed, sanitizeQuery } from "@/engine/search-input.ts";
 import { SearchForm } from "@/engine/components/SearchForm.tsx";
@@ -79,7 +81,11 @@ export default async function SearchPage({ searchParams }: SP) {
         .map((x) => x.p)
     : [];
 
-  const amazonHref = q ? amazonSearchUrl(site, `${q}${/filter|soften|osmosis|purif/i.test(q) ? "" : ` ${site.productNoun}`}`) : null;
+  const storeQuery = `${q}${/filter|soften|osmosis|purif/i.test(q) ? "" : ` ${site.productNoun}`}`;
+  const amazonHref = q ? amazonSearchUrl(site, storeQuery) : null;
+  // All three stores are searched at once and come back as one merged result (cached for an hour per query).
+  const live = q ? await searchAllRetailers({ keywords: storeQuery, count: 6, limit: 12 }) : null;
+  const liveListings = (live?.listings ?? []).filter((l) => activeRetailer === "all" || l.retailer === activeRetailer);
   const filterHref = (r: string) => {
     const u = new URLSearchParams({ q });
     if (r !== "all") u.set("r", r);
@@ -97,6 +103,7 @@ export default async function SearchPage({ searchParams }: SP) {
           params={{
             search_term: q,
             results_products: productHits.length,
+            results_listings: liveListings.length,
             results_guides: guideHits.length,
             no_results: productHits.length + guideHits.length === 0,
           }}
@@ -188,6 +195,12 @@ export default async function SearchPage({ searchParams }: SP) {
                 </a>
               </div>
             ) : null}
+            <RetailerMatches
+              listings={liveListings}
+              placement="search-matches"
+              heading="Current listings"
+              intro="Each store's current results for your search, refreshed at least hourly. We have not reviewed these, so check the certifications, specs, condition and return policy on the listing before you buy."
+            />
             <p className={finePrint}>Prices and availability are shown on each retailer&apos;s page and are subject to change.</p>
           </div>
         </section>

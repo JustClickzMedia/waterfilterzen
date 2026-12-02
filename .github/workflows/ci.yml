@@ -23,6 +23,10 @@ jobs:
         env:
           AMAZON_CREATORS_CREDENTIAL_ID: ci-canary-amazon-id-7f3a
           AMAZON_CREATORS_CREDENTIAL_SECRET: ci-canary-amazon-secret-7f3a
+          EBAY_CLIENT_ID: ci-canary-ebay-id-7f3a
+          EBAY_CLIENT_SECRET: ci-canary-ebay-secret-7f3a
+          WALMART_CONSUMER_ID: ci-canary-walmart-id-7f3a
+          WALMART_PRIVATE_KEY: ci-canary-walmart-key-7f3a
           KEYSTATIC_GITHUB_CLIENT_SECRET: ci-canary-keystatic-secret-7f3a
           KEYSTATIC_SECRET: ci-canary-keystatic-7f3a
       - name: No secrets in the client bundle

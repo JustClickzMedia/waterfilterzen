@@ -19,6 +19,15 @@ Everything left before waterfilterzen.com goes live, in order. Items marked **(K
 - [ ] **(Kenneth)** Add waterfilterzen.com to your Associates profile (Account settings → website list) before the site goes live.
 - [ ] Creators API: off until the account qualifies; same steps as MassageChairsZen (credentials only in the host's env).
 
+## 3b. Retailer listings: Amazon, Walmart and eBay (code done 2026-12-02)
+`searchAllRetailers()` (in `src/engine/product-data/listings.ts`) searches all three stores at the same time and returns one combined result: a merged `listings` list plus each store's status ("off", "ok" or "error"). Guides and the search page show those listings. Each store stays off until its keys and tracking ID are in place:
+
+- [ ] **Amazon (Creators API):** **(Kenneth)** needs 10 qualifying sales in 30 days first. Then Associates Central → Tools → Creators API → create credentials and put `AMAZON_CREATORS_CREDENTIAL_ID` / `_SECRET` in the host's env.
+- [ ] **eBay:** **(Kenneth)** (1) join eBay Partner Network (partnernetwork.ebay.com) and create a campaign for WaterFilterZen; send Claude the 10-digit campaign ID. (2) Create a developer account at developer.ebay.com, create an app, get its **Production** keyset, and apply for Buy API (Browse) production access. Put the App ID in `EBAY_CLIENT_ID` and the Cert ID in `EBAY_CLIENT_SECRET` in the host's env (never in chat or the repo). Claude then sets `ebay: { enabled: true, campaignId: "…" }` in `site.config.ts`.
+- [ ] **Walmart:** **(Kenneth)** (1) apply to Walmart's affiliate program on Impact (impact.com); once approved, send Claude your Impact publisher (account) ID. (2) At walmart.io create an application, generate an RSA key pair, upload the public key, and note the Consumer ID and key version. Put `WALMART_CONSUMER_ID`, `WALMART_PRIVATE_KEY` (the PEM) and `WALMART_KEY_VERSION` in the host's env. Claude then sets `walmart: { enabled: true, publisherId: "…" }`.
+- [ ] After each store is switched on: one test search on a preview deploy to confirm results and tracked links (see `docs/SECURITY-ARCHITECTURE.md` open items).
+- [ ] Add each store to `affiliate-disclosure.mdoc` when it goes live (the page already says it will list each program).
+
 ## 4. Analytics and Search Console
 - [ ] **(Kenneth)** Google Analytics: its own property "WaterFilterZen" (2-month retention, Google signals off). Put the Measurement ID in the host env.
 - [ ] **(Kenneth)** Search Console Domain property `sc-domain:waterfilterzen.com` (manual TXT record); submit the sitemap.

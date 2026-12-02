@@ -20,12 +20,14 @@ const aweberForm = "https://www.aweber.com";
 const gaCollect = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
 // Amazon image host is allowed for Creators API images later (images are linked, never re-hosted).
 const amazonImages = "https://m.media-amazon.com https://images-na.ssl-images-amazon.com";
+// Listing images are shown from each retailer's own image servers (never proxied or copied).
+const retailerImages = "https://i.ebayimg.com https://i5.walmartimages.com";
 
 const siteCsp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${ga} ${metaScript} ${clarityScript}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: ${gaCollect} ${metaCollect} ${clarityCollect} ${amazonImages}`,
+  `img-src 'self' data: ${gaCollect} ${metaCollect} ${clarityCollect} ${amazonImages} ${retailerImages}`,
   "font-src 'self'",
   `connect-src 'self' ${gaCollect} ${metaCollect} ${metaScript} ${clarityCollect}`,
   "frame-ancestors 'none'",

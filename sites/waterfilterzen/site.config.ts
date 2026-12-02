@@ -25,8 +25,8 @@ const config: SiteConfig = {
       organicTag: "waterfilterzen-20",
       paidTag: "waterfilterszen-20",
     },
-    // Off until Kenneth has a Walmart affiliate ID. Links are never shown without tracking.
-    walmart: { enabled: false, affiliateId: null },
+    // Off until Kenneth has a Walmart (Impact) publisher ID. Links are never shown without tracking.
+    walmart: { enabled: false, publisherId: null },
     // Off until Kenneth has an eBay Partner Network campaign ID.
     ebay: { enabled: false, campaignId: null },
   },
