@@ -4,15 +4,18 @@
  * this file only holds the design tokens, element defaults, and styles for HTML we don't write by
  * hand (guide text from the editor, the Markdoc "prose" body).
  *
- * Design tokens come from the Stitch redesign of the shared engine (2026-11-23). The accent colours
- * (--primary, --primary-hover, --secondary-container) are set per site in app/layout.tsx.
+ * Design tokens come from the WaterFilterZen design system (Stitch, 2026-12-02: docs/DESIGN.md):
+ * deep navy for headings and the footer, one teal accent for links and buttons, pale aqua for callouts
+ * and table headers, amber only for install notes, hairline borders instead of shadows, light mode only.
+ * The accent colours (--primary, --primary-hover, --secondary-container) are set per site in app/layout.tsx.
+ * Token NAMES are shared with the engine (bg-primary, text-on-surface-variant, ...); only values changed.
  */
 @import "tailwindcss";
 
 :root {
-  --primary: #134231;
-  --primary-hover: #2d5a47;
-  --secondary-container: #d1e4d8;
+  --primary: #0e7c7b; /* teal accent: 5.0:1 on white */
+  --primary-hover: #0f2a3d; /* navy */
+  --secondary-container: #e6f2f2; /* pale aqua */
 }
 
 @theme inline {
@@ -20,33 +23,36 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-secondary-container: var(--secondary-container);
-  --color-on-secondary-container: #161d19;
-  --color-surface: #f9faf6;
+  --color-on-secondary-container: #0f2a3d; /* navy on pale aqua: 12.9:1 */
+  --color-heading: #0f2a3d; /* navy for headings and the wordmark */
+  --color-surface: #ffffff;
   --color-surface-lowest: #ffffff;
-  --color-surface-low: #f3f4f1;
-  --color-surface-container: #edeeeb;
-  --color-on-surface: #1a1c1a;
-  --color-on-surface-variant: #414944; /* 8.9:1 on surface-low */
-  --color-outline: #717974;
-  --color-outline-variant: #c0c8c2;
-  --color-warn-bg: #fdf6e7;
-  --color-warn-line: #e9d7a6;
-  --color-ink: #2e312f;
+  --color-surface-low: #f8fafc; /* subtle surface */
+  --color-surface-container: #e2e8f0;
+  --color-on-surface: #334155; /* slate body text: 10.4:1 */
+  --color-on-surface-variant: #64748b; /* muted: 4.6:1 on #f8fafc. Never on pale aqua (4.2:1). */
+  --color-outline: #64748b;
+  --color-outline-variant: #e2e8f0; /* hairline borders */
+  --color-warn-bg: #fef3c7; /* amber, install notes only */
+  --color-warn-line: #b45309;
+  --color-on-warn: #78350f; /* 8.2:1 on amber */
+  --color-ink: #0f2a3d; /* footer and draft bar */
+  --color-on-ink: #ffffff;
 
   /* Type (utilities: font-display, font-body, font-mono) */
-  --font-display: "Crimson Pro Variable", "Crimson Pro", Georgia, serif;
-  --font-body: "PT Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "PT Mono", ui-monospace, Menlo, monospace;
+  --font-display: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
 
-  /* Radii (rounded-sm/-btn/-md/-lg/-xl) */
+  /* Radii: 8px everywhere by default (rounded-btn, rounded-md for cards), never pill-shaped buttons */
   --radius-sm: 4px;
   --radius-btn: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
 
   /* Widths (max-w-site, max-w-read) and the guide two-column breakpoint (wide:) */
-  --container-site: 72rem;
+  --container-site: 70rem; /* 1120px */
   --container-read: 72ch;
   --breakpoint-wide: 1100px;
 }
@@ -64,18 +70,19 @@
   body {
     @apply flex min-h-screen flex-col bg-surface font-body text-on-surface antialiased;
     font-size: 17px;
-    line-height: 26px;
+    line-height: 29px;
   }
   main { flex: 1; }
   a { @apply text-primary underline underline-offset-[3px] hover:text-primary-hover; }
   /* Tailwind's reset removes these; we want normal spacing after paragraphs and lists by default. */
   p, ul, ol { @apply mb-4; }
   :focus-visible { @apply rounded-sm outline-2 outline-offset-2 outline-primary; }
-  h1, h2, h3 { @apply text-on-surface; text-wrap: balance; }
-  h1, h2 { @apply font-display font-medium; }
-  h1 { @apply mt-[0.3em] mb-[0.4em] text-[32px]/[38px] tracking-[-0.25px] lg:text-[48px]/[54px] lg:tracking-[-0.5px]; }
-  h2 { @apply mt-[1.8em] mb-[0.5em] text-[28px]/[34px] lg:text-[36px]/[42px] lg:tracking-[-0.25px]; }
-  h3 { @apply mt-[1.5em] mb-[0.4em] font-body text-xl/7 font-bold; }
+  /* Sentence-case headings in navy, bold with tight tracking (design: headline-xl / -lg / -md / -sm). */
+  h1, h2, h3 { @apply font-display text-heading; text-wrap: balance; }
+  h1 { @apply mt-[0.3em] mb-[0.4em] text-[32px]/[38px] font-bold tracking-[-0.5px] lg:text-[44px]/[52px] lg:tracking-[-0.8px]; }
+  h2 { @apply mt-[1.8em] mb-[0.5em] text-[24px]/[32px] font-bold tracking-[-0.3px] lg:text-[32px]/[40px] lg:tracking-[-0.5px]; }
+  h3 { @apply mt-[1.5em] mb-[0.4em] text-[20px]/[28px] font-semibold tracking-[-0.2px]; }
+  a, button, summary { transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out; }
   p { text-wrap: pretty; }
   button, summary { cursor: pointer; }
   @media (prefers-reduced-motion: reduce) {
@@ -92,6 +99,6 @@
   .prose h2 { @apply border-t border-outline-variant pt-6; }
   .prose table { @apply my-4 w-full border-collapse text-[15px]; }
   .prose th, .prose td { @apply border border-outline-variant px-3 py-2 text-left align-top; }
-  .prose th { @apply bg-surface-low; }
+  .prose th { @apply bg-secondary-container text-on-secondary-container; }
   .prose strong { @apply font-bold text-on-surface; }
 }
