@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getSite, absoluteUrl } from "@/engine/site.ts";
 import { getGuides, getProducts } from "@/engine/content.ts";
-import type { GuidePageType } from "@/engine/types.ts";
+import { GUIDE_TAG } from "@/engine/guide-labels.ts";
 import { enabledRetailerNames, joinNames } from "@/engine/retailers.ts";
 import { getLiveOffers } from "@/engine/product-data/index.ts";
 import { SearchForm } from "@/engine/components/SearchForm.tsx";
@@ -29,15 +29,6 @@ import { organizationSchema } from "@/engine/schema.ts";
 export const metadata: Metadata = { alternates: { canonical: absoluteUrl("/") } };
 export const revalidate = 3600;
 
-/** Tag shown on each guide card. */
-export const GUIDE_TAG: Record<GuidePageType, string> = {
-  price: "Cost and budget",
-  problem: "Water source",
-  feature: "System type",
-  comparison: "Comparison",
-  brand: "Brand guide",
-  hub: "Start here",
-};
 
 /** Quick searches under the hero. Each is a plain link to /search/ (works without JavaScript). */
 const POPULAR = ["Whole-house", "Water softener", "Well water", "Reverse osmosis"];
@@ -141,7 +132,7 @@ export default async function HomePage() {
             title="Start here"
             action={
               guides.length > 0 ? (
-                <Link className="text-sm/5 font-semibold no-underline hover:underline" href="/guides/">
+                <Link className="inline-flex min-h-6 items-center text-sm/5 font-semibold no-underline hover:underline" href="/guides/">
                   Browse all guides
                 </Link>
               ) : undefined

@@ -81,8 +81,11 @@ export default config({
             picks: fields.array(
               fields.object({
                 product: fields.relationship({ label: "System", collection: "products" }),
+                label: fields.text({ label: "Label above the name", description: 'e.g. "Best overall · City water" or "Best budget · DIY-friendly"' }),
                 bestFor: fields.text({ label: "Best for (short)" }),
                 why: fields.text({ label: "Why it made the list (your words)", multiline: true }),
+                pros: fields.array(fields.text({ label: "Pro" }), { label: "Pros (2-4, your words)", itemLabel: (x) => x.value || "Pro" }),
+                cons: fields.array(fields.text({ label: "Con" }), { label: "Cons (2-4, your words)", itemLabel: (x) => x.value || "Con" }),
                 skipIf: fields.text({ label: "Who should skip it", multiline: true }),
               }),
               { label: "Manual picks (5-10)", itemLabel: (p) => p.fields.product.value ?? "Pick a system" }
@@ -108,6 +111,16 @@ export default config({
           }),
           { label: "FAQ (3-5)", itemLabel: (p) => p.fields.question.value || "Question" }
         ),
+        installNote: fields.text({
+          label: "DIY vs pro install note",
+          description: "Shown in the amber install box. Which systems in this guide are DIY-friendly and which usually need a licensed plumber. Leave empty for no box.",
+          multiline: true,
+        }),
+        verdict: fields.text({
+          label: "Our bottom line",
+          description: "2-3 sentences at the end of the guide. Leave empty for no box.",
+          multiline: true,
+        }),
         related: fields.array(fields.relationship({ label: "Guide", collection: "guides" }), {
           label: "Related guides (sideways links)",
           itemLabel: (p) => p.value ?? "Pick a guide",

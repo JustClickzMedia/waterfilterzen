@@ -49,10 +49,13 @@ export function SearchForm({
   );
 }
 
-/** Slim search band under the header, so every page has a search bar above the fold. */
+/**
+ * Full-width search band under the header on phones and tablets, so every page has a search bar above the
+ * fold. Computers already have the search box in the header (design), so the band is hidden there.
+ */
 export function SearchStrip() {
   return (
-    <div className="border-b border-outline-variant bg-surface-low py-3">
+    <div className="border-b border-outline-variant bg-surface-low py-3 lg:hidden">
       <div className={container}>
         <div className="mx-auto max-w-3xl">
           <SearchForm id="strip-search" buttonLabel="Search" />
