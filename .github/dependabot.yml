@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    ignore:
+      # Keystatic bundles its own @markdoc/markdoc 0.4. Ours must match or the editor's content
+      # types don't line up (tsc fails). Re-enable when @keystatic/core moves to 0.5.
+      - dependency-name: "@markdoc/markdoc"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

@@ -1,0 +1,50 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run typecheck
+      - run: npm run verify:content
+      - run: npm test
+      # Build with fake "canary" secret values, then make sure none of them reached the browser bundle.
+      # (Checking for secret NAMES gives false alarms: the Keystatic editor's code mentions its own variable names.)
+      - run: npm run build
+        env:
+          AMAZON_CREATORS_CREDENTIAL_ID: ci-canary-amazon-id-7f3a
+          AMAZON_CREATORS_CREDENTIAL_SECRET: ci-canary-amazon-secret-7f3a
+          KEYSTATIC_GITHUB_CLIENT_SECRET: ci-canary-keystatic-secret-7f3a
+          KEYSTATIC_SECRET: ci-canary-keystatic-7f3a
+      - name: No secrets in the client bundle
+        run: |
+          if grep -rq "ci-canary-" .next/static; then echo "A server secret leaked into the browser bundle"; grep -rl "ci-canary-" .next/static; exit 1; fi
+          if grep -rqE "sk_live_|whsec_|ghp_[A-Za-z0-9]{20}|github_pat_|-----BEGIN [A-Z ]*PRIVATE KEY" .next/static; then echo "Secret-shaped value in the browser bundle"; exit 1; fi
+      - name: No third-party hosts in built HTML (only consent-gated GA is allowed)
+        run: |
+          if grep -rqE 'https://(fonts\.googleapis|fonts\.gstatic|cdn\.jsdelivr|unpkg\.com|cdnjs)' .next/server/app; then echo "CDN reference found"; exit 1; fi
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      # Gitleaks CLI (MIT) over the full history. The gitleaks GitHub Action needs extra PR permissions
+      # and a license for organization accounts; the CLI needs neither.
+      - name: Gitleaks
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --verbose --exit-code 1
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t waterfilterzen .
+      - run: docker run -d -p 3000:3000 --name app waterfilterzen
+      - run: for i in $(seq 1 30); do curl -fsS http://localhost:3000/api/health/ && exit 0; sleep 2; done; docker logs app; exit 1
