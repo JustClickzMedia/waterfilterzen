@@ -1,0 +1,12 @@
+# Gitleaks settings (used by the secrets-scan job in .github/workflows/ci.yml).
+# Keeps every built-in rule; only allows the fake "ci-canary-..." values the CI build uses to prove
+# that no server secret reaches the browser bundle. Those values are placeholders, never real keys.
+title = "waterfilterzen gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake CI canary values (not secrets)"
+regexTarget = "match"
+regexes = ['''ci-canary-[a-z0-9-]+''']
