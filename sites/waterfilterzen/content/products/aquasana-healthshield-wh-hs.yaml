@@ -1,0 +1,27 @@
+name: "Aquasana HealthShield Whole House Water Filter (WH-HS)"
+brand: "Aquasana"
+model: "HealthShield WH-HS"
+asin: ""
+systemType: whole-house-filter
+waterSource: unknown
+flowRateGpm: 5.7
+filterLife: "165,000 gallons or about 2 years; the whole tank is replaced"
+certifications:
+  - "NSF/ANSI 53 (WQA): PFOA, PFOS, PFNA, PFHxS, PFHpA and VOCs, at 5.7 GPM and 165,000 gallons"
+  - "NSF/ANSI 401 (WQA): bisphenol A and ibuprofen"
+  - "CSA B483.1 (WQA)"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/3/keyword/aquasana
+reducesAsListed:
+  - "Five PFAS to below 4 parts per trillion (Aquasana's figure)"
+  - "Chlorine 97.4% (Aquasana's own test, not certified)"
+installation: unknown
+installNotes: "Goes on the main water line with a 20-inch pre-filter and a 10-inch post-filter. The system is 57 inches tall. WQA's listing says aluminum in the incoming water must be reduced before treatment. Rated 25 to 100 psi and 40 to 100°F."
+listPriceBand: unknown
+keyFeatures:
+  - "WQA lists it under NSF/ANSI 53 for five PFAS and VOCs, and NSF/ANSI 401 for BPA and ibuprofen"
+  - "5.7 GPM rated flow (the flow the certification applies at), 11.2 GPM peak"
+  - "Tank rated for 165,000 gallons or about 2 years, then replaced"
+  - "No lead claim on its WQA listing"
+specSourceUrl: https://www.aquasana.com/whole-house-water-filters/healthshield-WH_HS_M.html
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (Aquasana product page and WH-HS performance data sheet; WQA NSF/ANSI 53, 401 and CSA B483.1 listings); Kenneth to confirm"
