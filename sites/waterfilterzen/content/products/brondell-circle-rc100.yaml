@@ -1,0 +1,23 @@
+name: "Brondell Circle RC100 Reverse Osmosis System"
+brand: "Brondell"
+model: "Circle RC100"
+asin: ""
+systemType: under-sink-ro
+waterSource: unknown
+stages: 4
+certifications:
+  - "NSF/ANSI 58 (WQA): 40 gallons per day; arsenic (V), barium, cadmium, copper, cysts, fluoride, chromium (VI and III), lead, radium 226/228, selenium, TDS"
+  - "NSF/ANSI 53 (WQA): VOCs"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/brondell_inc/sid/5/keyword/brondell
+reducesAsListed: []
+installation: diy
+installNotes: "Under-sink RO with its storage reservoir built into the unit and no electricity required. Needs a drain connection, a dedicated faucet hole and cabinet space for a unit about 9.25 x 16.5 x 13.75 inches, per Brondell."
+listPriceBand: unknown
+keyFeatures:
+  - "WQA-certified to NSF/ANSI 58, including fluoride, lead and arsenic (V)"
+  - "40 gallons per day on WQA's listing"
+  - "No electricity needed; storage built into the unit"
+  - "Four stages: sediment, carbon, RO membrane, carbon"
+specSourceUrl: https://brondell.com/content/RC100_Circle_Spec_Sheet_Update_Web_012225.pdf
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (WQA NSF/ANSI 58 and 53 listings for Brondell; Brondell RC100 spec sheet); Kenneth to confirm"

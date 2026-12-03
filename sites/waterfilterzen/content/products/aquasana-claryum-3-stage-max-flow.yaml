@@ -1,0 +1,28 @@
+name: "Aquasana Claryum 3-Stage Max Flow Under Sink Filter (AQ-5300+)"
+brand: "Aquasana"
+model: "Claryum 3-Stage Max Flow AQ-5300+"
+asin: ""
+systemType: other
+waterSource: city
+stages: 3
+flowRateGpm: 0.72
+filterLife: "800 gallons or 6 months (filter set AQ-C3M-R)"
+certifications:
+  - "NSF/ANSI 53 (WQA): lead, PFOA, PFOS, VOCs, mercury, MTBE, asbestos, cysts, turbidity, at 0.72 GPM and 800 gallons"
+  - "NSF/ANSI 42 (WQA): chlorine, chloramine, taste and odor, particulates"
+  - "NSF/ANSI 401 (WQA): microplastics, BPA, ibuprofen and other emerging compounds"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/3/keyword/aquasana
+reducesAsListed:
+  - "Chlorine and chloramine 99% (Aquasana)"
+  - "Lead, PFOA/PFOS, microplastics, VOCs (Aquasana; see the WQA listing for certified claims)"
+installation: diy
+installNotes: "Mounts under the sink on the cold line and uses its own dedicated faucet, so you need a faucet hole or a spare sink opening. The filter set is replaced every 6 months or 800 gallons. It does not reduce fluoride or total dissolved solids."
+listPriceBand: unknown
+keyFeatures:
+  - "WQA-certified to NSF/ANSI 53 for lead and PFOA/PFOS, plus NSF/ANSI 42 and 401"
+  - "0.72 GPM rated flow, the certified flow on WQA's listing"
+  - "Three-filter set, replaced every 6 months or 800 gallons"
+  - "Dedicated faucet; no tank, no drain line, no wastewater"
+specSourceUrl: https://www.aquasana.com/drinking-water-filter-systems/under-counter-faucet-3-stage-max-flow
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (WQA NSF/ANSI 42, 53 and 401 listings for Aquasana; Aquasana replacement manual for the 800-gallon/6-month interval); Kenneth to confirm"
