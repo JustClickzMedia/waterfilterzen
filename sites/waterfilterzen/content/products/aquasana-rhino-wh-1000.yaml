@@ -1,0 +1,25 @@
+name: "Aquasana Rhino Whole House Water Filter (WH-1000)"
+brand: "Aquasana"
+model: "Rhino WH-1000 (earlier code EQ-1000)"
+asin: ""
+systemType: whole-house-filter
+waterSource: unknown
+flowRateGpm: 7
+filterLife: "1,000,000 gallons or 10 years"
+certifications:
+  - "NSF/ANSI/CAN 61, materials in contact with water only, not a reduction claim (WQA)"
+  - "CSA B483.1 (WQA)"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/7/keyword/aquasana
+reducesAsListed:
+  - "Chlorine, 97%: Aquasana says independently tested to NSF/ANSI 42 (not on WQA's NSF/ANSI 42 listing)"
+installation: unknown
+installNotes: "Goes on the main water line with a pre-filter housing ahead of the tank. Leave room around it for tank and pre-filter changes."
+listPriceBand: unknown
+keyFeatures:
+  - "7.0 GPM rated flow, 14.6 GPM peak, per Aquasana"
+  - "Tank rated for 1,000,000 gallons or 10 years"
+  - "Aquasana says it is independently tested to NSF/ANSI 42 for 97% chlorine reduction"
+  - "WQA lists the WH-1000 under NSF/ANSI/CAN 61 (materials) and CSA B483.1, not under NSF/ANSI 42"
+specSourceUrl: https://aquasana.com/water-filter-replacements/whole-house-filter-replacements/rhino-replacement-tank-100365487.html
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (Aquasana product and replacement-tank pages; WQA listings); signed off by Kenneth 2026-12-02"

@@ -1,0 +1,24 @@
+name: "iSpring WGB32B 3-Stage Whole House Water Filter"
+brand: "iSpring"
+model: "WGB32B"
+asin: ""
+systemType: whole-house-filter
+waterSource: unknown
+stages: 3
+flowRateGpm: 15
+portSize: "1 inch NPT"
+certifications: []
+reducesAsListed:
+  - "Chlorine, up to 99%"
+  - "Sediment, taste and odor"
+installation: diy
+installNotes: "Standard 20 x 4.5-inch Big Blue housings on the main line. iSpring's manual lists 25 to 80 psi and 40 to 100°F, so check your water pressure first. If your line is copper and needs soldering, or you need a new bypass, get a plumber."
+listPriceBand: unknown
+keyFeatures:
+  - "Three 20-inch cartridges: polypropylene sediment, then two CTO carbon blocks (FP25B and FC25B)"
+  - "Peak flow 15 GPM per iSpring's manual (the manual lists 3 to 15 GPM)"
+  - "1-inch NPT connections; 25 to 80 psi; 40 to 100°F; pH 6 to 11"
+  - "No NSF, IAPMO or WQA listing found for the complete system"
+specSourceUrl: https://m.media-amazon.com/images/I/A1W6snekoBL.pdf
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (iSpring WCB/WGB series user manual; retailer listings for the up-to-99% chlorine claim); signed off by Kenneth 2026-12-02"

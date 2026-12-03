@@ -1,0 +1,24 @@
+name: "SpringWell CF1 Whole House Water Filter"
+brand: "SpringWell"
+model: "CF1"
+asin: ""
+systemType: whole-house-filter
+waterSource: city
+flowRateGpm: 9
+filterLife: "1,000,000 gallons (product page); the installation manual says every 6 years or 1 million gallons"
+portSize: "1 inch"
+certifications: []
+reducesAsListed:
+  - "Chlorine"
+  - "PFAS"
+installation: diy
+installNotes: "SpringWell sells it with a DIY installation kit. It goes on the main water line, so if you are not comfortable cutting into that line, or your town needs a permit, hire a licensed plumber. Tank is 9 inches wide and 48 inches tall, 52 inches with the head. SpringWell says not to use it where water is microbiologically unsafe."
+listPriceBand: unknown
+keyFeatures:
+  - "Single carbon tank for city water, sized by bathroom count: CF1 for 1 to 3 bathrooms"
+  - "9 GPM service flow and 1-inch connections, per SpringWell"
+  - "Media rated for 1,000,000 gallons; the manual gives every 6 years or 1 million gallons"
+  - "No NSF, IAPMO or WQA listing found for the system; reduction figures are SpringWell's own claims"
+specSourceUrl: https://springwellwater.com/product/water-filters/whole-house-water-filters
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (SpringWell product page and CF1/CF4 installation manual; NSF listing search, no match); signed off by Kenneth 2026-12-02"
