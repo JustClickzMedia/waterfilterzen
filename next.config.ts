@@ -73,6 +73,7 @@ const nextConfig: NextConfig = {
       { source: "/((?!keystatic|api/keystatic).*)", headers: [...common, { key: "Content-Security-Policy", value: siteCsp }] },
       // Search results depend on the visitor's query: never cached by shared caches, never indexed.
       { source: "/search/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "X-Robots-Tag", value: "noindex, follow" }] },
+      { source: "/water-finder/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       // Chair finder answers are in the URL: never kept by shared caches. (Indexing is set per page: the empty finder is indexable.)
       { source: "/chair-finder/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/keystatic/:path*", headers: [...common, { key: "Content-Security-Policy", value: editorCsp }] },

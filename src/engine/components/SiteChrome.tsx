@@ -11,7 +11,7 @@ import { HeaderSearch } from "./SearchForm.tsx";
 const NAV_GUIDES: { slug: string; label: string }[] = [
   { slug: "best-whole-house-water-filter", label: "Whole-house" },
   { slug: "best-water-softener", label: "Softeners" },
-  { slug: "best-whole-house-water-filter-for-well-water", label: "Well water" },
+  { slug: "best-water-filter-for-well-water", label: "Well water" },
 ];
 
 /** Square header button (search on phones, menu). */
@@ -26,6 +26,7 @@ export async function SiteHeader() {
   const live = new Set((await getGuides()).filter((g) => g.status === "published").map((g) => g.slug));
   const links = [
     { href: "/guides/", label: "Guides" },
+    { href: "/water-finder/", label: "Finder" },
     ...NAV_GUIDES.filter((n) => live.has(n.slug)).map((n) => ({ href: `/${n.slug}/`, label: n.label })),
     { href: "/about/", label: "How we pick" },
   ];

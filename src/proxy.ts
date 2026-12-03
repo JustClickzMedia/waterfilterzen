@@ -5,7 +5,7 @@ import { clientKey, rateLimit } from "./engine/rate-limit.ts";
 export const SEARCH_LIMITS = { perMinute: 30, perHour: 300 } as const;
 
 /**
- * 1. Rate-limits /search/ per IP (429 with Retry-After when exceeded).
+ * 1. Rate-limits /search/ and /water-finder/ per IP (429 with Retry-After when exceeded).
  * 2. Canonical public URLs end with a slash: /best-whole-house-water-filter/.
  *    The editor and API keep slash-less URLs (Keystatic's router needs them).
  * Plain Next.js proxy: no host SDK, runs on any host.
@@ -13,9 +13,9 @@ export const SEARCH_LIMITS = { perMinute: 30, perHour: 300 } as const;
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Search renders per request from the visitor's input, so it gets per-IP limits.
+  // Search and the water finder render per request from the visitor's input, so they get per-IP limits.
   const limited = pathname.replace(/\/$/, "");
-  if (limited === "/search") {
+  if (limited === "/search" || (limited === "/water-finder" && req.nextUrl.search.length > 1)) {
     const key = clientKey(req.headers);
     const bucket = limited.slice(1);
     const minute = rateLimit(`${bucket}:m:${key}`, SEARCH_LIMITS.perMinute, 60_000);

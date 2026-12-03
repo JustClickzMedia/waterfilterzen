@@ -102,6 +102,13 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
+            <p className="m-0 text-[15px]/[22px]">
+              Not sure what you need?{" "}
+              <Link href="/water-finder/" className="font-bold">
+                Try the water filter finder
+              </Link>
+              : six questions, up to three checked systems.
+            </p>
             <ul className="m-0 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-outline-variant pt-4" aria-label="Our standards">
               {TRUST.map((t) => (
                 <li key={t} className="flex items-center gap-1.5 text-sm/5 font-semibold text-heading">

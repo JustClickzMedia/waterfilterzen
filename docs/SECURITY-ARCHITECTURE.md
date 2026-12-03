@@ -2,7 +2,7 @@
 
 Living log, reviewed at every phase. Fix in the same pass when possible; otherwise log it under **Open items** (the pre-launch punch list). Modeled on Kelviz `docs/05-SECURITY-NOTES.md`.
 
-Last reviewed: 2026-12-02 (Clarity heatmaps, site events, chair finder, AWeber sign-up); 2026-11-30 (Meta Pixel added behind consent); 2026-11-24 (GA4 live); before that 2026-11-23 (Phase 1 engine + shell; then full review with the Stitch redesign and search hardening, see "Reviewed and fixed already").
+Last reviewed: 2026-12-02 (water finder; Clarity heatmaps, site events, AWeber sign-up); 2026-11-30 (Meta Pixel added behind consent); 2026-11-24 (GA4 live); before that 2026-11-23 (Phase 1 engine + shell; then full review with the Stitch redesign and search hardening, see "Reviewed and fixed already").
 
 ## Standing rules
 
@@ -23,7 +23,7 @@ Last reviewed: 2026-12-02 (Clarity heatmaps, site events, chair finder, AWeber s
   - **Filters:** `f` (features) and `r` (retailer) accept only known values (`pickAllowed`); anything else is ignored. Retailer filter only offers retailers that are live.
   - **Where the query goes:** rendered as text by React (escaped); put into the Amazon search link with `encodeURIComponent`. Never stored by the app, never in the page `<title>`, never in a database query, never logged by our code.
   - Tests: `tests/search-security.test.ts` (script tags, attribute breakouts, template injection, SQL-looking text, links, emails, invisible characters, length, filter allowlist).
-- **Chair finder** (`/chair-finder/`, `src/app/(site)/chair-finder/page.tsx`): every answer is a fixed choice read with `pickAllowed`, so anything else is ignored; nothing the visitor sends is echoed back except the chosen labels from our own list. Results come from `src/engine/chair-finder.ts` (pure functions, tests in `tests/chair-finder.test.ts`). Pages with answers are `noindex` and `Cache-Control: private, no-store`.
+- **Water finder** (`/water-finder/`, `src/app/(site)/water-finder/page.tsx`, added 2026-12-02): every answer is a fixed choice read with `pickAllowed`, so anything else is ignored; nothing the visitor sends is echoed back except the chosen labels from our own list. Results come from `src/engine/water-finder.ts` (pure functions, tests in `tests/water-finder.test.ts`). Pages with answers are `noindex` and `Cache-Control: private, no-store` (`next.config.ts`).
 - **Email sign-up** (`src/engine/components/EmailSignupForm.tsx`): a plain HTML POST straight to AWeber (`https://www.aweber.com/scripts/addlead.pl`); our server never receives or stores the address. Hidden fields are fixed values from env vars (`NEXT_PUBLIC_AWEBER_LIST_NAME`, validated `^[A-Za-z0-9._-]{2,60}$`; optional form ID, digits). Off (no form rendered) until the list name is set.
 - Content links: Markdoc links render only for `/`, `#`, `http(s):` and `mailto:` targets (`src/engine/components/Markdoc.tsx`), so a pasted `javascript:` link can't become clickable even if an editor adds one.
 - Content is Markdoc, which doesn't render raw HTML (`src/engine/components/Markdoc.tsx`). JSON-LD escapes `<` (`src/engine/components/JsonLd.tsx`).
@@ -40,7 +40,7 @@ Last reviewed: 2026-12-02 (Clarity heatmaps, site events, chair finder, AWeber s
 
 ### Rate limiting
 - Every Creators API call goes through one client (`src/engine/product-data/creators-api.ts`): one call at a time, at least 1.1 s apart (Amazon starts accounts at 1/second), and a daily cap per running instance (`AMAZON_CREATORS_DAILY_BUDGET`, default 8,000 of Amazon's 8,640). Results are cached in memory for 1 hour with concurrent requests de-duplicated, and pages re-render at most hourly. A failed sign-in (bad credentials or no network) pauses sign-in attempts for 5 minutes. Over the budget, pages fall back to "Check price on Amazon". Tested in `tests/creators-api.test.ts`. The budget belongs to the Associates account, so with more than one site running, split it between them (DECISIONS #13).
-- `/chair-finder/` with answers gets the same per-IP limits as search, counted separately (`src/proxy.ts`); the empty finder isn't counted because every page prefetches it.
+- `/water-finder/` with answers gets the same per-IP limits as search, counted separately (`src/proxy.ts`); the empty finder isn't counted because every page prefetches it.
 - `/search/` is rate-limited per IP in `src/proxy.ts` using `src/engine/rate-limit.ts`: **30 searches per minute and 300 per hour**; over the limit returns `429` with `Retry-After` and a plain page linking to the guides. Verified live 2026-11-23 (requests 31-32 from one IP got 429; a second IP was unaffected).
 - Search responses send `Cache-Control: private, no-store` and `X-Robots-Tag: noindex, follow`; `robots.txt` disallows `/search/`, so query pages can't be cached by shared caches or indexed as spam pages.
 
@@ -68,7 +68,7 @@ Last reviewed: 2026-12-02 (Clarity heatmaps, site events, chair finder, AWeber s
 - Content changes are Git commits (author, time, diff), which is the audit trail for publishing. No other consequential mutations exist.
 
 ### PII & retention
-- No accounts, and no form that stores data on our side. Search terms and chair finder answers are not stored by us; after "Accept" the cleaned search words and chair finder answers go to GA as events, and Clarity sees page addresses (both in the Privacy Policy 1.5). Event parameters never hold names, emails or free text other than the cleaned search query (which refuses emails and links).
+- No accounts, and no form that stores data on our side. Search terms and water finder answers are not stored by us; after "Accept" the cleaned search words and water finder answers (fixed choices only, read through `pickAllowed`) go to GA as events, and Clarity sees page addresses (both in the Privacy Policy 1.2). Event parameters never hold names, emails or free text other than the cleaned search query (which refuses emails and links).
 - Email sign-ups go to AWeber only (address + which box was used); Clarity masks the email box (`data-clarity-mask`) and masks typed text by default. Contact is by email only.
 - `sessionStorage` marks paid-ad visits (no identifiers); `localStorage` keeps the consent choice. Both described in the Privacy Policy.
 
