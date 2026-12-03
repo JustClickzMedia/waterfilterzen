@@ -1,0 +1,24 @@
+name: "SpringWell WS1 Well Water Filter"
+brand: "SpringWell"
+model: "WS1"
+asin: ""
+systemType: whole-house-filter
+waterSource: well
+flowRateGpm: 12
+portSize: "3/4 inch (per the WS1/WS4 manual)"
+certifications: []
+reducesAsListed:
+  - "Iron up to 7 ppm"
+  - "Hydrogen sulfide up to 8 ppm"
+  - "Manganese up to 1 ppm"
+installation: unknown
+installNotes: "Needs power for the control head and a drain for the backwash (the manual lists a 5 GPM backwash rate, and the kit includes a 50-foot drain line). Tank is 10 inches wide and 54 inches tall, 64 inches with the head. Manual operating range: 25 to 80 psi, 36 to 120°F, pH 6.8 to 10. The larger WS4 uses a 13-inch tank and an 18 GPM service flow, per the same manual."
+listPriceBand: unknown
+keyFeatures:
+  - "Single-tank air injection oxidation with an automatic backwash; no salt or chemical feed"
+  - "SpringWell rates it for iron up to 7 ppm, hydrogen sulfide up to 8 ppm and manganese up to 1 ppm"
+  - "12 GPM service flow, per the WS1/WS4 installation manual"
+  - "No NSF, IAPMO or WQA listing found for the system"
+specSourceUrl: https://dpw4tdh0of7va.cloudfront.net/wp-content/uploads/2020/02/WS1_WS4-Instructions-Instructions_.pdf
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (SpringWell WS1/WS4 installation manual; SpringWell well-water product page for the 7/8/1 ppm ratings; NSF search, no SpringWell listing); Kenneth to confirm"

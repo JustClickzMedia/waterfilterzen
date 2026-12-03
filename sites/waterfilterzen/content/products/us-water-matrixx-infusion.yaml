@@ -1,0 +1,22 @@
+name: "US Water Systems Matrixx inFusion Iron and Sulfur System"
+brand: "US Water Systems"
+model: "Matrixx inFusion"
+asin: ""
+systemType: whole-house-filter
+waterSource: well
+certifications: []
+reducesAsListed:
+  - "Iron up to 20 ppm"
+  - "Hydrogen sulfide up to 30 ppm"
+  - "Manganese up to 1 ppm"
+installation: unknown
+installNotes: "Hydrogen peroxide is injected continuously ahead of a backwashing catalytic carbon tank, so the system needs power, a drain line and a peroxide solution tank that is refilled. US Water Systems lists a working pH range of 6 to 9. Sized by tank; follow the maker's sizing for your flow and your iron and sulfur levels."
+listPriceBand: unknown
+keyFeatures:
+  - "Continuous hydrogen peroxide injection ahead of a coconut-shell catalytic carbon filter"
+  - "US Water Systems rates it for iron up to 20 ppm, hydrogen sulfide up to 30 ppm and manganese up to 1 ppm"
+  - "pH range 6 to 9, per US Water Systems"
+  - "No NSF, IAPMO or WQA listing found for the system"
+specSourceUrl: https://uswatersystems.com/products/matrixx-infusion-iron-and-sulfur-removal-system
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (US Water Systems product page); Kenneth to confirm"

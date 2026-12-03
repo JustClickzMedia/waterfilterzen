@@ -1,0 +1,26 @@
+name: "iSpring WGB32BM 3-Stage Whole House Iron and Manganese Filter"
+brand: "iSpring"
+model: "WGB32BM"
+asin: ""
+systemType: whole-house-filter
+waterSource: unknown
+stages: 3
+flowRateGpm: 15
+filterLife: "FM25B iron cartridge: 50,000 gallons at 3.0 ppm iron, or about 12 months at 200 gallons a day"
+portSize: "1 inch NPT"
+certifications: []
+reducesAsListed:
+  - "Iron from a maximum of 3.0 ppm down to 0.01 ppm (FM25B cartridge)"
+  - "Manganese from a maximum of 1.0 ppm down to 0.01 ppm (FM25B cartridge)"
+  - "Chlorine up to 99%"
+installation: diy
+installNotes: "Standard 20 x 4.5-inch Big Blue housings on the main line; no power or drain needed. iSpring's manual lists 25 to 80 psi, 40 to 100°F and pH 6 to 11. iSpring lists the FM25B cartridge at 4 to 8 GPM."
+listPriceBand: unknown
+keyFeatures:
+  - "Three 20-inch cartridges: sediment, carbon block, and the FM25B iron and manganese cartridge"
+  - "FM25B rated for iron up to 3.0 ppm and manganese up to 1.0 ppm, per iSpring"
+  - "FM25B life: 50,000 gallons at 3.0 ppm iron"
+  - "No hydrogen sulfide rating; no NSF, IAPMO or WQA listing found for the system"
+specSourceUrl: https://m.media-amazon.com/images/I/A1W6snekoBL.pdf
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (iSpring WCB/WGB series manual; iSpring FM25B listing text on retailer pages); Kenneth to confirm"
