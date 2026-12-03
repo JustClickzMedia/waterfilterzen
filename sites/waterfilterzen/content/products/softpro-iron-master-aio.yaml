@@ -1,0 +1,22 @@
+name: "SoftPro Iron Master AIO Iron Filter"
+brand: "SoftPro"
+model: "Iron Master AIO"
+asin: ""
+systemType: whole-house-filter
+waterSource: well
+certifications: []
+reducesAsListed:
+  - "Iron up to 30 ppm"
+  - "Manganese up to 7 ppm"
+  - "Hydrogen sulfide up to 5 ppm"
+installation: unknown
+installNotes: "Air injection tank with an automatic backwash, so it needs power and a drain, and your well must supply enough flow to backwash it. Sized by tank; check the backwash flow for the size you choose against your well's output before buying."
+listPriceBand: unknown
+keyFeatures:
+  - "Single-tank air injection oxidation over Katalox Light media, with automatic backwash"
+  - "SoftPro rates it for iron up to 30 ppm, manganese up to 7 ppm and hydrogen sulfide up to 5 ppm"
+  - "SoftPro says it raises pH to 7.0 or higher"
+  - "No NSF, IAPMO or WQA listing found for the system"
+specSourceUrl: https://www.softprowatersystems.com/products/softpro-elite-water-softener-well-water
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (SoftPro product pages); Kenneth to confirm"
