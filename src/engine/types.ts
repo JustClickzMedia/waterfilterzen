@@ -33,7 +33,8 @@ export interface SiteConfig {
       /** Tag used for visitors who arrived from a paid ad (kept separate so any disqualification is visible and contained). */
       paidTag: string;
     };
-    walmart: { enabled: boolean; affiliateId: string | null };
+    /** Walmart pays affiliates through Impact: publisherId is your Impact publisher (account) ID. */
+    walmart: { enabled: boolean; publisherId: string | null };
     ebay: { enabled: boolean; campaignId: string | null };
   };
   /** Shows the medical disclaimer box on pages flagged as condition pages. */
@@ -67,4 +68,43 @@ export interface LiveOffer {
 export interface LiveItem extends LiveOffer {
   asin: string;
   title: string | null;
+}
+
+/**
+ * One listing from any retailer, in the same shape for all three. Title, price and image are the
+ * retailer's own, shown only inside the 1-hour cache window. `url` always carries our tracking.
+ */
+export interface Listing {
+  retailer: RetailerId;
+  /** The retailer's own ID: ASIN (Amazon), item ID (Walmart), item ID (eBay). */
+  id: string;
+  title: string;
+  url: string;
+  priceDisplay: string | null;
+  /** Price in US dollars, for sorting and filtering only (never shown on its own). */
+  priceValue: number | null;
+  imageUrl: string | null;
+  /** "New", "Used", ... when the retailer says; Amazon and Walmart results are new-only. */
+  condition: string | null;
+  fetchedAt: string;
+}
+
+/** How one retailer's part of a combined search went. */
+export interface RetailerSearchStatus {
+  /** "off": not configured; "ok": answered; "error": failed or timed out (logged server-side). */
+  status: "off" | "ok" | "error";
+  count: number;
+  /** How long the retailer took to answer, in milliseconds (0 when off or cached). */
+  ms: number;
+  /** True when served from the 1-hour cache instead of a fresh call. */
+  cached: boolean;
+}
+
+/** The single object a combined search returns: every retailer queried at once, results merged. */
+export interface ListingsResult {
+  query: string;
+  fetchedAt: string;
+  /** All retailers' results in one list, interleaved so each keeps its own relevance order. */
+  listings: Listing[];
+  retailers: Record<RetailerId, RetailerSearchStatus>;
 }

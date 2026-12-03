@@ -60,3 +60,30 @@ export function CheckIcon({ size = 18, className }: P) {
     </svg>
   );
 }
+
+/** "Opens in a new tab" arrow, after store buttons. */
+export function ExternalIcon({ size = 16, className }: P) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </svg>
+  );
+}
+
+/** Minus sign (cons list, open FAQ). */
+export function MinusIcon({ size = 18, className }: P) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+/** Plus sign (closed FAQ). */
+export function PlusIcon({ size = 18, className }: P) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}

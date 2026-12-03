@@ -7,7 +7,7 @@ export function enabledRetailers(site: SiteConfig): RetailerId[] {
   const r = site.retailers;
   const out: RetailerId[] = [];
   if (r.amazon.enabled && r.amazon.organicTag) out.push("amazon");
-  if (r.walmart.enabled && r.walmart.affiliateId) out.push("walmart");
+  if (r.walmart.enabled && r.walmart.publisherId) out.push("walmart");
   if (r.ebay.enabled && r.ebay.campaignId) out.push("ebay");
   return out;
 }

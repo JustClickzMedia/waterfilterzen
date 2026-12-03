@@ -9,13 +9,13 @@ const config: SiteConfig = {
   description:
     "Honest buying guides for whole-house water filters and water softeners: what each spec means, who should skip which system, and where to check today's price.",
   productNoun: "water filter",
-  searchPlaceholder: "Search for any water filter or softener…",
+  searchPlaceholder: "Search for any filter, brand, or problem…",
   contactEmail: "hello@waterfilterzen.com",
   theme: {
-    // Deep water blue (9.6:1 on white), lighter hover (6.4:1), soft blue container.
-    accent: "#0b4a66",
-    accentDark: "#1d6684",
-    accentSoft: "#d4eaf3",
+    // From the WaterFilterZen design system: teal accent (5.0:1 on white), navy hover, pale aqua.
+    accent: "#0e7c7b",
+    accentDark: "#0f2a3d",
+    accentSoft: "#e6f2f2",
   },
   retailers: {
     amazon: {
@@ -25,8 +25,8 @@ const config: SiteConfig = {
       organicTag: "waterfilterzen-20",
       paidTag: "waterfilterszen-20",
     },
-    // Off until Kenneth has a Walmart affiliate ID. Links are never shown without tracking.
-    walmart: { enabled: false, affiliateId: null },
+    // Off until Kenneth has a Walmart (Impact) publisher ID. Links are never shown without tracking.
+    walmart: { enabled: false, publisherId: null },
     // Off until Kenneth has an eBay Partner Network campaign ID.
     ebay: { enabled: false, campaignId: null },
   },

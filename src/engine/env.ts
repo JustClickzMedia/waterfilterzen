@@ -59,6 +59,18 @@ const schema = z.object({
   AMAZON_CREATORS_CREDENTIAL_VERSION: z.string().optional().default("3.1"),
   /** Most API calls per day per running instance (Amazon starts accounts at 8,640). */
   AMAZON_CREATORS_DAILY_BUDGET: z.coerce.number().int().min(1).max(100000).optional().default(8000),
+  // eBay Browse API (server-only secrets). Empty = eBay listings off. Also needs ebay.campaignId in site.config.ts.
+  EBAY_CLIENT_ID: z.string().optional().default(""),
+  EBAY_CLIENT_SECRET: z.string().optional().default(""),
+  /** Most eBay API calls per day per running instance (eBay's default Browse limit is 5,000/day). */
+  EBAY_DAILY_BUDGET: z.coerce.number().int().min(1).max(100000).optional().default(4000),
+  // Walmart Affiliate API (walmart.io; server-only secrets). Empty = Walmart listings off.
+  // Also needs walmart.publisherId (your Impact publisher ID) in site.config.ts.
+  WALMART_CONSUMER_ID: z.string().optional().default(""),
+  /** PEM private key matching the public key uploaded to walmart.io. "\n" escapes are accepted. */
+  WALMART_PRIVATE_KEY: z.string().optional().default(""),
+  WALMART_KEY_VERSION: z.string().regex(/^\d{1,3}$/).optional().default("1"),
+  WALMART_DAILY_BUDGET: z.coerce.number().int().min(1).max(100000).optional().default(4000),
 });
 
 // Docker build args and some host dashboards pass unset values as "" — treat those as not set.

@@ -10,6 +10,9 @@ WaterFilterZen (waterfilterzen.com), an Elliottz LLC affiliate site. Copied from
 - Work on a branch and open a PR; don't push to main.
 - Every new page passes `docs/CONTENT-QUALITY.md` (one page per search, no templated pages, real checked data, kept current, Kenneth signs it off). Grow by verified data, never by a page-count target; never mass-produce pages.
 
+## Look and feel
+- Follow `docs/DESIGN.md` (WaterFilterZen design system from Stitch, 2026-12-02): navy headings and footer, one teal accent, pale aqua callouts and table headers, amber only for install notes, Instrument Sans + Spline Sans Mono, 1120px max width, 8px corners, hairline borders, no shadows, light mode only, sentence case. Store buttons always say "Check price on Amazon" (never "Buy now").
+
 ## Styling and readable code (required, every session; Kenneth's rule from 2026-11-24)
 - Use a CSS framework: **Tailwind CSS 4**, installed from npm and compiled at build time (never a CDN). No new hand-written CSS rules; `src/app/globals.css` holds only design tokens, element defaults and styles for editor-generated text (`.prose`).
 - Write code a person can follow: repeated styles get a plain-English name in `src/engine/ui.ts` (`btn.primary`, `card`, `cardGrid`, ...); long class lists become a named constant with a one-line comment; one job per component; a short comment at the top of each file says what it does.

@@ -23,7 +23,7 @@ export function amazonSearchUrl(site: SiteConfig, query: string): string | null 
 
 /** Walmart and eBay builders stay null until each program is approved and its tracking format verified. */
 export function walmartSearchUrl(site: SiteConfig, _query: string): string | null {
-  if (!site.retailers.walmart.enabled || !site.retailers.walmart.affiliateId) return null;
+  if (!site.retailers.walmart.enabled || !site.retailers.walmart.publisherId) return null;
   // TODO(launch): implement with the tracking format from Walmart's affiliate program once approved.
   return null;
 }

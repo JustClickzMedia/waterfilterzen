@@ -23,6 +23,10 @@ jobs:
         env:
           AMAZON_CREATORS_CREDENTIAL_ID: ci-canary-amazon-id-7f3a
           AMAZON_CREATORS_CREDENTIAL_SECRET: ci-canary-amazon-secret-7f3a
+          EBAY_CLIENT_ID: ci-canary-ebay-id-7f3a
+          EBAY_CLIENT_SECRET: ci-canary-ebay-secret-7f3a
+          WALMART_CONSUMER_ID: ci-canary-walmart-id-7f3a
+          WALMART_PRIVATE_KEY: ci-canary-walmart-key-7f3a
           KEYSTATIC_GITHUB_CLIENT_SECRET: ci-canary-keystatic-secret-7f3a
           KEYSTATIC_SECRET: ci-canary-keystatic-7f3a
       - name: No secrets in the client bundle
@@ -40,7 +44,8 @@ jobs:
       # Gitleaks CLI (MIT) over the full history. The gitleaks GitHub Action needs extra PR permissions
       # and a license for organization accounts; the CLI needs neither.
       - name: Gitleaks
-        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --verbose --exit-code 1
+        # .gitleaks.toml allows only the fake ci-canary values; .gitleaksignore lists exact past false positives.
+        run: docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --config /repo/.gitleaks.toml --gitleaks-ignore-path /repo/.gitleaksignore --redact --verbose --exit-code 1
   container:
     runs-on: ubuntu-latest
     steps:

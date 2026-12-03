@@ -1,0 +1,27 @@
+name: "Aquasana Rhino Chloramines Whole House Water Filter (WH-1011)"
+brand: "Aquasana"
+model: "Rhino Chloramines WH-1011"
+asin: ""
+systemType: whole-house-filter
+waterSource: unknown
+flowRateGpm: 7
+filterLife: "1,000,000 gallons or 10 years, whichever comes first"
+portSize: "Fits 3/4-inch or 1-inch main lines"
+certifications:
+  - "NSF/ANSI/CAN 61, materials in contact with water only, not a reduction claim (WQA)"
+  - "CSA B483.1 (WQA)"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/7/keyword/aquasana
+reducesAsListed:
+  - "Chloramine, up to 83%: Aquasana says independently tested to NSF/ANSI 42"
+  - "Chlorine, 97%: Aquasana says independently tested to NSF/ANSI 42"
+installation: plumber-recommended
+installNotes: "Aquasana strongly recommends a licensed plumber. No electricity, drain line or backflushing needed. The base unit is 57 inches tall and 11 inches across, with a 20-inch pre-filter (every 2 months) and a post-filter (every 6 months). Aquasana designs it for homes with up to 2.5 bathrooms and 4 or fewer residents."
+listPriceBand: unknown
+keyFeatures:
+  - "Upgraded catalytic carbon for chloramine, Aquasana's chloramine version of the Rhino"
+  - "7.0 GPM rated flow, 10.3 GPM peak; Aquasana says reduction values are based on the rated flow"
+  - "Rated for 1,000,000 gallons or 10 years"
+  - "WQA lists the WH-1011 under NSF/ANSI/CAN 61 (materials) and CSA B483.1, not under NSF/ANSI 42"
+specSourceUrl: https://aquasana.com/whole-house-water-filters/rhino-chloramines-WH_1011_M.html
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (Aquasana Rhino Chloramines product page; WQA NSF/ANSI/CAN 61 and CSA B483.1 listings); signed off by Kenneth 2026-12-02"

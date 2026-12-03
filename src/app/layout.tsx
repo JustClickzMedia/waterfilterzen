@@ -1,7 +1,6 @@
-import "@fontsource-variable/crimson-pro";
-import "@fontsource/pt-sans/400.css";
-import "@fontsource/pt-sans/700.css";
-import "@fontsource/pt-mono/400.css";
+// Fonts from npm (never a CDN): Instrument Sans for everything, Spline Sans Mono for spec values.
+import "@fontsource-variable/instrument-sans";
+import "@fontsource/spline-sans-mono/400.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";

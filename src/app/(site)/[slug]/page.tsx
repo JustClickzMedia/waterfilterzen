@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getSite, absoluteUrl } from "@/engine/site.ts";
 import { getGuide, getGuideBody, getGuides, getPageBody, getPages, type Guide } from "@/engine/content.ts";
-import { getLiveOffers, searchLiveItems } from "@/engine/product-data/index.ts";
-import { AmazonMatches } from "@/engine/components/AmazonMatches.tsx";
-import type { LiveItem, LiveOffer } from "@/engine/types.ts";
+import { getLiveOffers } from "@/engine/product-data/index.ts";
+import { searchAllRetailers } from "@/engine/product-data/listings.ts";
+import { RETAILER_NAMES, joinNames } from "@/engine/retailers.ts";
+import { RetailerMatches } from "@/engine/components/RetailerMatches.tsx";
+import type { Listing, LiveOffer } from "@/engine/types.ts";
 import { guideSchemas } from "@/engine/schema.ts";
 import { JsonLd } from "@/engine/components/JsonLd.tsx";
 import { MarkdocContent, bodyHeadings } from "@/engine/components/Markdoc.tsx";
@@ -15,11 +17,17 @@ import { SearchStrip } from "@/engine/components/SearchForm.tsx";
 import { StickyPickBar } from "@/engine/components/StickyPickBar.tsx";
 import { EmailSignup } from "@/engine/components/EmailSignup.tsx";
 import { PageTags } from "@/engine/components/PageEvents.tsx";
-import { btn, container, cx, notice, reading } from "@/engine/ui.ts";
+import { btn, callout, container, cx, notice, reading, tag, verdictBox } from "@/engine/ui.ts";
+import { GUIDE_TAG } from "@/engine/guide-labels.ts";
+import { MinusIcon, PlusIcon } from "@/engine/components/Icons.tsx";
 
 /* Page layout: content column, plus the sidebar column from 1100px ("wide:") up. */
 const pagePad = `${container} pt-6 pb-16`;
-const metaLine = "font-mono text-xs text-on-surface-variant";
+const metaLine = "m-0 flex flex-wrap gap-x-2 text-sm/5 text-on-surface-variant";
+/** FAQ accordion row: light background when open, plus/minus icon, no colour change otherwise. */
+const faqItem = "group border-b border-outline-variant last:border-b-0 open:bg-surface-low";
+const faqSummary =
+  "flex min-h-12 list-none items-center justify-between gap-4 px-4 py-3 text-base/6 font-semibold text-heading [&::-webkit-details-marker]:hidden";
 const breadcrumbs =
   "mt-6 text-[13px] text-on-surface-variant [&_ol]:flex [&_ol]:flex-wrap [&_ol]:gap-1.5 [&_li+li]:before:mr-1.5 [&_li+li]:before:content-['›']";
 
@@ -79,6 +87,7 @@ async function GuidePage({ guide }: { guide: Guide }) {
   const offers = await getLiveOffers(asins);
   const related = relatedGuides(guide, all);
   const matches = await guideMatches(guide, offers);
+  const storeNames = [...new Set(matches.map((m) => RETAILER_NAMES[m.retailer]))];
 
   return (
     <>
@@ -99,19 +108,31 @@ async function GuidePage({ guide }: { guide: Guide }) {
             <li aria-current="page">{guide.keyword}</li>
           </ol>
         </nav>
-        <div className="block wide:grid wide:grid-cols-[minmax(0,1fr)_280px] wide:items-start wide:gap-8 [&>*]:min-w-0">
-        <article>
-          <header className={cx(reading, "wide:max-w-none")}>
-            <h1>{guide.keyword}</h1>
-            {guide.updated ? <p className={metaLine}>Updated {formatDate(guide.updated)}</p> : null}
-            {guide.intro ? <p className="text-on-surface-variant">{guide.intro}</p> : null}
+          {/* Article header: tag, H1, answer-first intro, last-checked line, affiliate disclosure. */}
+          <header className={cx(reading, "flex flex-col gap-2 border-b border-outline-variant pb-6")}>
+            <span className={tag}>{GUIDE_TAG[guide.pageType]}</span>
+            <h1 className="my-1">{guide.keyword}</h1>
+            {guide.intro ? <p className="m-0 text-[18px]/[31px]">{guide.intro}</p> : null}
+            <p className={metaLine}>
+              {guide.updated ? <span>Last checked: {formatDate(guide.updated)}</span> : null}
+              {guide.updated ? <span aria-hidden="true">·</span> : null}
+              <span>Specs checked against manufacturer spec sheets and certifier listings</span>
+            </p>
+            <p className="m-0 text-[13px]/[18px] text-on-surface-variant">
+              As an Amazon Associate we earn from qualifying purchases. We never invent prices, ratings or test scores.{" "}
+              <Link href="/affiliate-disclosure/">Affiliate disclosure</Link>
+            </p>
           </header>
 
+          {/* Design: header and comparison table run full width; the two-column body + sticky contents follow. */}
           <ComparisonTable guide={guide} offers={offers} />
+        <div className="block wide:grid wide:grid-cols-[minmax(0,1fr)_280px] wide:items-start wide:gap-8 [&>*]:min-w-0">
+        <article>
+
 
           {guide.conditionPage && site.medical.enabled ? (
-            <aside className={cx(notice, reading, "wide:max-w-none")} aria-labelledby="medical-heading">
-              <h2 id="medical-heading">Before you buy: medical note</h2>
+            <aside className={cx(callout, reading, "wide:max-w-none")} aria-labelledby="medical-heading">
+              <h2 id="medical-heading">Before you buy: test your water</h2>
               <ul>
                 {site.medical.pageNotes.map((n) => (
                   <li key={n}>{n}</li>
@@ -122,10 +143,17 @@ async function GuidePage({ guide }: { guide: Guide }) {
 
           <div className={cx(reading, "wide:max-w-none")}>
             <PickCards guide={guide} offers={offers} />
-            <AmazonMatches
-              items={matches}
-              heading={guide.mode === "criteria" ? "Systems that match right now on Amazon" : "More current matches on Amazon"}
-              intro="Amazon's current in-stock results for this guide's criteria, refreshed at least hourly. We have not reviewed these systems, so check the certifications, flow rate, port size and return policy on the listing before you buy."
+            {guide.installNote ? (
+              <aside id="install-note" className={notice} aria-labelledby="install-heading">
+                <h2 id="install-heading">DIY vs pro install: what to expect</h2>
+                <p>{guide.installNote}</p>
+              </aside>
+            ) : null}
+            <RetailerMatches
+              listings={matches}
+              placement="guide-matches"
+              heading={guide.mode === "criteria" ? `Systems that match right now on ${joinNames(storeNames, "and")}` : `More current listings on ${joinNames(storeNames, "and")}`}
+              intro="Each store's current results for this guide's criteria, refreshed at least hourly. We have not reviewed these systems, so check the certifications, flow rate, port size, condition and return policy on the listing before you buy."
             />
             <div className="prose">
               <MarkdocContent node={body} />
@@ -133,13 +161,30 @@ async function GuidePage({ guide }: { guide: Guide }) {
 
             {guide.faq.length > 0 ? (
               <section aria-labelledby="faq-heading">
-                <h2 id="faq-heading">Questions people ask</h2>
-                {guide.faq.map((f) => (
-                  <details key={f.question} className="border-t border-outline-variant py-4 last:border-b">
-                    <summary className="min-h-6 font-bold hover:text-primary">{f.question}</summary>
-                    <p className="mt-2 mb-0">{f.answer}</p>
-                  </details>
-                ))}
+                <h2 id="faq-heading">Frequently asked questions</h2>
+                <div className="rounded-md border border-outline-variant">
+                  {guide.faq.map((f, i) => (
+                    <details key={f.question} className={faqItem} open={i === 0}>
+                      <summary className={faqSummary}>
+                        <span>{f.question}</span>
+                        <PlusIcon className="shrink-0 text-primary group-open:hidden" />
+                        <MinusIcon className="hidden shrink-0 text-primary group-open:block" />
+                      </summary>
+                      <p className="mt-0 mb-0 px-4 pb-4">{f.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            {guide.verdict ? (
+              <section id="verdict" className={verdictBox} aria-labelledby="verdict-heading">
+                <h2 id="verdict-heading" className="text-[24px]/8">Our bottom line</h2>
+                <p>{guide.verdict}</p>
+                {usablePicks(guide, offers).length > 0 ? (
+                  <p className="mb-0">
+                    <a href="#comparison" className="font-semibold">Back to the comparison table</a>
+                  </p>
+                ) : null}
               </section>
             ) : null}
             <EmailSignup placement={`guide-${guide.slug}`} className="my-8" />
@@ -189,24 +234,25 @@ function formatDate(iso: string): string {
 }
 
 /**
- * Current Amazon matches for a guide, from its criteria. "criteria": the matches are the list.
- * "criteria_with_fallback": your in-stock picks come first; matches fill up to the count.
- * Never repeats a system that is already one of your picks.
+ * Current listings for a guide from all three stores at once (searchAllRetailers returns one merged result).
+ * "criteria": the listings are the list. "criteria_with_fallback": your in-stock picks come first; listings
+ * fill up to the count. Never repeats a system that is already one of your picks.
  */
-async function guideMatches(guide: Guide, offers: Map<string, LiveOffer>): Promise<LiveItem[]> {
+async function guideMatches(guide: Guide, offers: Map<string, LiveOffer>): Promise<Listing[]> {
   if (guide.mode === "manual") return [];
   const want = Math.min(10, Math.max(1, guide.criteria.count ?? 8));
   const shown = usablePicks(guide, offers);
   const room = guide.mode === "criteria" ? want : want - shown.length;
   if (room <= 0) return [];
-  const items = await searchLiveItems({
+  const result = await searchAllRetailers({
     keywords: guide.criteria.keywords,
     brand: guide.criteria.brand || null,
     minPriceUsd: guide.criteria.minPrice,
     maxPriceUsd: guide.criteria.maxPrice,
     minRating: guide.criteria.minRating,
     count: want,
+    limit: want * 3,
   });
   const taken = new Set(shown.map((p) => p.product.asin));
-  return items.filter((i) => !taken.has(i.asin)).slice(0, room);
+  return result.listings.filter((l) => !(l.retailer === "amazon" && taken.has(l.id))).slice(0, room);
 }
