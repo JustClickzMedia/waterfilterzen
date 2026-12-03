@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("guides"), changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("water-finder"), changeFrequency: "monthly", priority: 0.7 },
     ...guides
       .filter((g) => g.status === "published")
       .map((g) => ({
