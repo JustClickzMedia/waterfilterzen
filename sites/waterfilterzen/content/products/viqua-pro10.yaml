@@ -1,0 +1,25 @@
+name: "VIQUA PRO10 UV Disinfection System"
+brand: "VIQUA"
+model: "PRO10"
+asin: ""
+systemType: other
+waterSource: well
+flowRateGpm: 10
+filterLife: "Amalgam UV lamp (part 602854), up to 2 years per VIQUA"
+portSize: "1-1/4 inch MNPT / 1 inch FNPT combo"
+certifications:
+  - "NSF/ANSI 55 Class A, 10 GPM (NSF)"
+certificationSourceUrl: https://info.nsf.org/Certified/DWTU/Listings.asp?TradeName=&Standard=055&CompanyName=viqua
+reducesAsListed:
+  - "UV disinfection at 40 mJ/cm² at 10 GPM (70% UVT)"
+installation: unknown
+installNotes: "UV is the last stage, after sediment and any iron or hardness treatment. VIQUA's water quality limits: hardness under 7 grains (120 mg/L), iron under 0.3 mg/L, tannins under 0.1 mg/L. VIQUA's system diagram shows a 5-micron sediment filter upstream. 120 W; chamber 22 x 4 inches; up to 125 psi; 36 to 104°F."
+listPriceBand: unknown
+keyFeatures:
+  - "NSF lists the PRO10 under NSF/ANSI 55 Class A at 10 GPM"
+  - "10 GPM at the 40 mJ/cm² Class A dose, per VIQUA"
+  - "UV sensor and flow meter; amalgam lamp rated up to 2 years"
+  - "Disinfects only: it does not remove iron, hardness, sediment or chemicals"
+specSourceUrl: https://rcworst.com/Shared/content/mfr/viqua/docs/professionalfamily_prolightwise_specsheet.pdf
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (VIQUA PRO series spec sheet; NSF NSF/ANSI 55 listing for VIQUA); Kenneth to confirm"
