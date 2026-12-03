@@ -73,7 +73,9 @@ for (const { slug, entry } of guides) {
   }
   for (const r of entry.related) if (r && !guides.some((g) => g.slug === r)) errors.push(`${slug}: related guide "${r}" does not exist`);
 
-  const allText = [entry.intro, text, ...entry.faq.flatMap((f) => [f.question, f.answer])].join(" ");
+  // Every sentence we write is checked for claims: intro, body, FAQ, picks (label, why, pros, cons, skip), install note, bottom line.
+  const pickText = entry.products.picks.flatMap((p) => [p.label ?? "", p.bestFor, p.why, ...(p.pros ?? []), ...(p.cons ?? []), p.skipIf]);
+  const allText = [entry.intro, text, ...entry.faq.flatMap((f) => [f.question, f.answer]), ...pickText, entry.installNote ?? "", entry.verdict ?? ""].join(" ");
   for (const s of sentences(allText)) {
     if (CLAIM.test(s) && !NEGATION.test(s)) errors.push(`${slug}: possible treatment claim: "${s.trim().slice(0, 140)}"`);
     if (WATER_CLAIM.test(s) && !NEGATION.test(s)) errors.push(`${slug}: possible unbacked water claim: "${s.trim().slice(0, 140)}"`);

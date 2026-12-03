@@ -6,8 +6,8 @@ import { PriceSlot } from "./RetailerButtons.tsx";
 import { card } from "../ui.ts";
 
 const box = `${card} p-4`;
-const boxTitle = "mt-0 mb-2 font-body text-[13px]/[18px] font-bold tracking-[0.06em] text-on-surface-variant uppercase";
-const boxLink = "block min-h-6 py-1 text-[15px]/[21px] text-on-surface no-underline hover:text-primary hover:underline";
+const boxTitle = "mt-0 mb-2 text-base/6 font-semibold text-heading";
+const boxLink = "block min-h-6 border-l-2 border-transparent py-1 pl-3 text-[15px]/[21px] text-on-surface no-underline hover:border-primary hover:text-primary";
 
 /**
  * Right-hand column on wide screens: "On this page" links, the top pick, and related guides.
@@ -25,16 +25,15 @@ export function GuideSidebar({
   sections: { id: string; text: string }[];
   related: { slug: string; keyword: string }[];
 }) {
-  const top = usablePicks(guide, offers)[0];
+  const picks = usablePicks(guide, offers);
+  const top = picks[0];
   const toc = [
-    ...(usablePicks(guide, offers).length > 0
-      ? [
-          { id: "comparison", text: "Quick comparison" },
-          { id: "picks-heading", text: "Our picks, in detail" },
-        ]
-      : []),
+    ...(picks.length > 0 ? [{ id: "comparison", text: "Quick comparison" }] : []),
+    ...picks.map((p, i) => ({ id: `pick-${i + 1}`, text: p.label ? `${p.label.split("·")[0].trim()}: ${p.product.name}` : p.product.name })),
+    ...(guide.installNote ? [{ id: "install-note", text: "DIY vs pro install" }] : []),
     ...sections,
-    ...(guide.faq.length > 0 ? [{ id: "faq-heading", text: "Questions people ask" }] : []),
+    ...(guide.faq.length > 0 ? [{ id: "faq-heading", text: "Frequently asked questions" }] : []),
+    ...(guide.verdict ? [{ id: "verdict", text: "Our bottom line" }] : []),
   ];
 
   return (
@@ -42,7 +41,7 @@ export function GuideSidebar({
       <div className="sticky top-[88px] grid gap-4 pt-4">
         {toc.length > 1 ? (
           <nav className={box} aria-labelledby="toc-heading">
-            <h2 id="toc-heading" className={boxTitle}>On this page</h2>
+            <h2 id="toc-heading" className={boxTitle}>In this guide</h2>
             <ol className="grid gap-0.5">
               {toc.map((t) => (
                 <li key={t.id}>

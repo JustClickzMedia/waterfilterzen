@@ -10,9 +10,8 @@
     "verify:content": "node --experimental-strip-types scripts/verify-content.ts"
   },
   "dependencies": {
-    "@fontsource-variable/crimson-pro": "^5.3.0",
-    "@fontsource/pt-mono": "^5.3.0",
-    "@fontsource/pt-sans": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource/spline-sans-mono": "^5.3.0",
     "@keystatic/core": "^0.6.10",
     "@keystatic/next": "^5.0.5",
     "@markdoc/markdoc": "^0.4.0",

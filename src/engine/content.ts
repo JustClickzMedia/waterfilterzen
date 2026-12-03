@@ -52,8 +52,13 @@ export type SystemType =
 export interface GuidePick {
   product: Product | null;
   productSlug: string | null;
+  /** Short label above the name, e.g. "Best overall · City water". */
+  label: string;
   bestFor: string;
   why: string;
+  /** Pros and cons in Kenneth's words (never copied from the manufacturer). */
+  pros: string[];
+  cons: string[];
   skipIf: string;
 }
 
@@ -72,6 +77,10 @@ export interface Guide {
   picks: GuidePick[];
   criteria: { keywords: string; brand: string; minPrice: number | null; maxPrice: number | null; minRating: number | null; count: number | null };
   faq: { question: string; answer: string }[];
+  /** "DIY vs pro install" note shown in the amber box (empty = no box). */
+  installNote: string;
+  /** "Our bottom line" summary at the end (empty = no box). */
+  verdict: string;
   related: string[];
 }
 
@@ -123,8 +132,11 @@ export async function getGuides(): Promise<Guide[]> {
       picks: entry.products.picks.map((p) => ({
         productSlug: p.product,
         product: p.product ? bySlug.get(p.product) ?? null : null,
+        label: p.label ?? "",
         bestFor: p.bestFor,
         why: p.why,
+        pros: (p.pros ?? []).filter(Boolean),
+        cons: (p.cons ?? []).filter(Boolean),
         skipIf: p.skipIf,
       })),
       criteria: {
@@ -136,6 +148,8 @@ export async function getGuides(): Promise<Guide[]> {
         count: entry.products.criteria.count ?? null,
       },
       faq: entry.faq.map((f) => ({ question: f.question, answer: f.answer })),
+      installNote: entry.installNote ?? "",
+      verdict: entry.verdict ?? "",
       related: entry.related.filter((r): r is string => Boolean(r)),
     }))
     .filter((g) => g.status === "published" || showDrafts())

@@ -3,6 +3,7 @@ import { getSite } from "../site.ts";
 import { displayablePrice } from "../pricing.ts";
 import type { LiveOffer } from "../types.ts";
 import { btn } from "../ui.ts";
+import { ExternalIcon } from "./Icons.tsx";
 
 /**
  * Price + retailer buttons for one product. Shows a price only when it came from the API inside its 1-hour
@@ -55,6 +56,7 @@ export function PriceSlot({
         target="_blank"
       >
         {price ? "View on Amazon" : "Check price on Amazon"}
+        <ExternalIcon className="shrink-0" />
         <span className="sr-only"> for {name} (opens in a new tab)</span>
       </a>
     </div>
