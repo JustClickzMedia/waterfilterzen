@@ -1,0 +1,22 @@
+name: "Mid Atlantic Water Fleck 2510 AiQ Iron Filter with Katalox Light"
+brand: "Mid Atlantic Water"
+model: "Fleck 2510 AiQ, Katalox Light"
+asin: ""
+systemType: whole-house-filter
+waterSource: well
+certifications: []
+reducesAsListed:
+  - "Iron up to 30 ppm (ferrous and ferric)"
+  - "Manganese up to 15 ppm"
+  - "Hydrogen sulfide up to 10 ppm"
+installation: plumber-recommended
+installNotes: "Air-injection tank with an automatic backwash, so it needs power and a drain. Mid Atlantic lists the 1.0 cubic foot size at about 52 inches tall installed, handling up to 10 GPM and needing about 5 GPM for backwash; larger sizes are taller and need more backwash flow. Mid Atlantic recommends installation by a licensed plumber."
+listPriceBand: unknown
+keyFeatures:
+  - "Single-tank air injection (Fleck 2510 AiQ valve) over Katalox Light media"
+  - "Mid Atlantic rates it for iron up to 30 ppm, manganese up to 15 ppm and hydrogen sulfide up to 10 ppm"
+  - "Several tank sizes; the 1.0 cu ft model handles up to 10 GPM and needs about 5 GPM to backwash"
+  - "No NSF, IAPMO or WQA listing found for the complete system"
+specSourceUrl: https://midatlanticwater.net/products/iron-and-sulfur-filter-2510aio-fleck-1-0-cubic-foot-10-44-with-katalox-light
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (Mid Atlantic Water product and collection pages); Kenneth to confirm"
