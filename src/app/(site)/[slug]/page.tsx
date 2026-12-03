@@ -116,7 +116,11 @@ async function GuidePage({ guide }: { guide: Guide }) {
             <p className={metaLine}>
               {guide.updated ? <span>Last checked: {formatDate(guide.updated)}</span> : null}
               {guide.updated ? <span aria-hidden="true">·</span> : null}
-              <span>Specs checked against manufacturer spec sheets and certifier listings</span>
+              <span>
+                {guide.pageType === "hub"
+                  ? "Figures checked against the sources listed on this page"
+                  : "Specs checked against manufacturer spec sheets and certifier listings"}
+              </span>
             </p>
             <p className="m-0 text-[13px]/[18px] text-on-surface-variant">
               As an Amazon Associate we earn from qualifying purchases. We never invent prices, ratings or test scores.{" "}

@@ -65,9 +65,9 @@ export function ComparisonTable({
 }) {
   const picks = usablePicks(guide, offers);
   if (picks.length === 0) {
-    if (guide.mode === "criteria" || usablePicks(guide).length > 0) {
-      // Either this guide lists Amazon matches only, or every pick is out of stock right now:
-      // the matches section (if any) carries the page; no "being verified" note.
+    if (guide.mode === "criteria" || usablePicks(guide).length > 0 || guide.pageType === "hub") {
+      // Either this guide lists Amazon matches only, every pick is out of stock right now, or it is a
+      // "Start here" explainer that has no product picks by design: no "being verified" note.
       return null;
     }
     return (
