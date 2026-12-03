@@ -1,0 +1,26 @@
+name: "Brondell Coral UC300 Three-Stage Under Sink Filter"
+brand: "Brondell"
+model: "Coral UC300"
+asin: ""
+systemType: other
+waterSource: city
+stages: 3
+flowRateGpm: 0.5
+filterLife: "600 gallons or 12 months (filter set UF-35)"
+certifications:
+  - "NSF/ANSI 53 (WQA): lead, PFOA, PFOS, VOCs, mercury, MTBE, asbestos, cysts, turbidity, at 0.5 GPM and 600 gallons"
+  - "NSF/ANSI 42 (WQA): chlorine, chloramine, taste and odor, particulates"
+  - "NSF/ANSI 401 (WQA): microplastics, BPA, ibuprofen and other emerging compounds"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/brondell_inc/sid/3/keyword/brondell
+reducesAsListed: []
+installation: diy
+installNotes: "Mounts under the sink and uses its own chrome faucet with an LED filter-change light, so you need a faucet hole. Brondell lists 35 to 100 psi and 39 to 100°F. The three-filter set is replaced every 12 months (600 gallons)."
+listPriceBand: unknown
+keyFeatures:
+  - "WQA-certified to NSF/ANSI 53 for lead and PFOA/PFOS, plus NSF/ANSI 42 and 401"
+  - "Filter set rated 600 gallons, replaced every 12 months, per Brondell"
+  - "0.5 GPM rated service flow"
+  - "Dedicated faucet with a filter-change light; no tank or drain line"
+specSourceUrl: https://www.brondell.com/content/UC300_Coral_PDS.pdf
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (WQA NSF/ANSI 42, 53 and 401 listings for Brondell; Brondell UC300 performance data sheet); Kenneth to confirm"

@@ -1,0 +1,23 @@
+name: "APEC Ultimate RO-90 Reverse Osmosis System"
+brand: "APEC"
+model: "RO-90"
+asin: ""
+systemType: under-sink-ro
+waterSource: unknown
+stages: 5
+certifications:
+  - "NSF/ANSI 58 (WQA): 33.3 gallons per day; arsenic (V), barium, cadmium, copper, fluoride, chromium (VI and III), lead, radium 226/228, selenium, TDS, turbidity"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/apec_water_systems/sid/5/keyword/apec
+reducesAsListed:
+  - "Rated 90 gallons per day membrane (APEC)"
+installation: diy
+installNotes: "Five-stage under-sink RO with a storage tank, a dedicated lead-free faucet and a drain connection; no electricity needed. Low house pressure slows any tank RO system; APEC sells pumped versions for low-pressure homes."
+listPriceBand: unknown
+keyFeatures:
+  - "WQA-certified to NSF/ANSI 58, including arsenic (V), fluoride and lead"
+  - "33.3 gallons per day on WQA's listing; APEC markets a 90 GPD membrane"
+  - "Five stages with standard-size filters"
+  - "Tank system: works without electricity"
+specSourceUrl: https://freedrinkingwater.com/ro-90-detail.htm
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (WQA NSF/ANSI 58 listing for APEC; APEC product listing text); Kenneth to confirm"

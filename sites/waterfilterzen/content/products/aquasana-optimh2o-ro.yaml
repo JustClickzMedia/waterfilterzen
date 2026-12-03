@@ -1,0 +1,23 @@
+name: "Aquasana OptimH2O Reverse Osmosis + Claryum (AQ-RO-3)"
+brand: "Aquasana"
+model: "OptimH2O AQ-RO-3"
+asin: ""
+systemType: under-sink-ro
+waterSource: unknown
+stages: 4
+certifications:
+  - "NSF/ANSI 58 (WQA): 13.32 gallons per day; arsenic (V), barium, cadmium, copper, fluoride, chromium (VI and III), nitrate, nitrite, radium 226/228, selenium, TDS, turbidity"
+  - "NSF/ANSI 53 (WQA): lead, PFOA, PFOS, VOCs, mercury, MTBE, asbestos, cysts, turbidity"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/5/keyword/aquasana
+reducesAsListed: []
+installation: diy
+installNotes: "Under-sink RO with a storage tank, dedicated faucet and drain connection. Aquasana's performance data sheet lists 40 to 100 psi, 40 to 90°F, a 17.91% efficiency rating and 13.32 gallons per day. The remineralizer is replaced every 12 months."
+listPriceBand: unknown
+keyFeatures:
+  - "WQA-certified to NSF/ANSI 58 and NSF/ANSI 53, including fluoride, nitrate, lead and PFOA/PFOS"
+  - "13.32 gallons per day, per WQA and Aquasana"
+  - "Claryum stage plus a remineralizer"
+  - "Tank system: works without electricity"
+specSourceUrl: https://aquasana.com/on/demandware.static/-/Sites-aquasana-Library/default/dwd945d86f/PDF/AQ-RO-3_Performance_Data.pdf
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (WQA NSF/ANSI 58 and 53 listings for Aquasana; Aquasana AQ-RO-3 performance data sheet); Kenneth to confirm"

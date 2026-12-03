@@ -1,0 +1,25 @@
+name: "Waterdrop G3P600 Tankless Reverse Osmosis System"
+brand: "Waterdrop"
+model: "G3P600 (WD-G3P600)"
+asin: ""
+systemType: under-sink-ro
+waterSource: unknown
+certifications:
+  - "NSF/ANSI 58 (IAPMO file WC-13976)"
+  - "NSF/ANSI 42 (IAPMO file WC-14301)"
+  - "NSF/ANSI 53 (IAPMO file WC-14805)"
+  - "NSF/ANSI/CAN 372, lead-free materials (IAPMO file WC-13977)"
+certificationSourceUrl: https://pld.iapmo.org/
+reducesAsListed:
+  - "600 gallons per day production, 2:1 pure to drain (Waterdrop)"
+installation: diy
+installNotes: "Tankless, so it needs an electrical outlet under the sink (90-inch power cord) and stops during a power outage. Needs a drain connection and room for a unit 18.11 x 5.67 x 17.73 inches, per Waterdrop. The listed manufacturer on IAPMO's files is Qingdao Ecopure Filter Co., Ltd; search the directory by model G3P600 to see them."
+listPriceBand: unknown
+keyFeatures:
+  - "IAPMO's directory lists model G3P600 under NSF/ANSI 58, 42, 53 and 372"
+  - "Tankless design; Waterdrop rates it at 600 gallons per day with a 2:1 pure-to-drain ratio"
+  - "Smart faucet showing TDS and filter life, per Waterdrop"
+  - "Needs power under the sink"
+specSourceUrl: https://www.waterdropfilter.com/products/reverse-osmosis-water-system-g3p600-bundle
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (IAPMO product listing directory search by model; Waterdrop product pages); Kenneth to confirm"

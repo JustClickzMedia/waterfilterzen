@@ -1,0 +1,23 @@
+name: "iSpring RCC7AK-BN 6-Stage Reverse Osmosis with Alkaline Stage"
+brand: "iSpring"
+model: "RCC7AK-BN"
+asin: ""
+systemType: under-sink-ro
+waterSource: unknown
+stages: 6
+certifications:
+  - "NSF/ANSI 58 (NSF): 25.41 gallons per day; asbestos, barium, cadmium, chromium (III), copper, fluoride, lead, selenium, TDS"
+certificationSourceUrl: https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=ispring&Standard=058
+reducesAsListed:
+  - "Production rate 75 gallons per day (iSpring's manual)"
+installation: diy
+installNotes: "Under-sink RO with a storage tank, dedicated faucet and drain connection; no electricity needed. Note the model: NSF lists the RCC7AK-BN (and -BLK) for the broader claim set; the plain RCC7AK listing is for TDS only. iSpring's manual schedule: sediment, GAC and carbon block every 6 months, membrane every 2 to 3 years, inline carbon every 12 months, alkaline stage every 6 months."
+listPriceBand: unknown
+keyFeatures:
+  - "NSF-certified to NSF/ANSI 58 for fluoride, lead and TDS, among others (RCC7AK-BN)"
+  - "NSF lists 25.41 gallons per day; iSpring's manual lists 75"
+  - "Sixth-stage alkaline remineralization"
+  - "Tank system: works without electricity"
+specSourceUrl: https://www.manualslib.com/manual/3358808/Ispring-Rcc7ak.html
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (NSF NSF/ANSI 58 listing for iSpring; iSpring RCC7AK manual); Kenneth to confirm"

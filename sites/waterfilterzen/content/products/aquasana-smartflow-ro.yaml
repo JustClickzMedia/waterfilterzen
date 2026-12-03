@@ -1,0 +1,23 @@
+name: "Aquasana SmartFlow Reverse Osmosis (AQ-SFRO)"
+brand: "Aquasana"
+model: "SmartFlow AQ-SFRO"
+asin: ""
+systemType: under-sink-ro
+waterSource: unknown
+stages: 4
+certifications:
+  - "NSF/ANSI 58 (WQA): 25.7 gallons per day; arsenic (V), barium, cadmium, copper, fluoride, chromium (VI and III), nitrate, nitrite, radium 226/228, selenium, TDS, turbidity"
+  - "NSF/ANSI 53 (WQA): lead, PFOA, PFOS, VOCs, mercury, MTBE, asbestos, cysts"
+certificationSourceUrl: https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/5/keyword/aquasana
+reducesAsListed: []
+installation: diy
+installNotes: "Under-sink RO with a storage tank (13.74 inches high, 9.06 inches across, per Aquasana), a dedicated faucet and a drain connection. Carbon stages are replaced every 6 months or 250 gallons, the membrane every 12 months and the remineralizer every 6 months."
+listPriceBand: unknown
+keyFeatures:
+  - "WQA-certified to NSF/ANSI 58 (including fluoride, nitrate and arsenic V) and NSF/ANSI 53 (lead, PFOA/PFOS)"
+  - "25.7 gallons per day on WQA's listing"
+  - "Remineralizer stage adds calcium back, per Aquasana"
+  - "Tank system: works without electricity"
+specSourceUrl: https://www.aquasana.com/under-sink-water-filters/smart-flow-reverse-osmosis/chrome-100358334.html
+verifiedAt: 2026-12-02
+verifiedBy: "Claude research (WQA NSF/ANSI 58 and 53 listings for Aquasana; Aquasana product page and replacement manual); Kenneth to confirm"
