@@ -34,8 +34,9 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface-lowest">
       <div className={`${container} flex h-16 items-center justify-between gap-4 lg:gap-6`}>
         <Link href="/" className="inline-flex min-w-0 shrink-0 items-center gap-2 text-heading no-underline hover:text-heading" aria-label={`${site.name} home`}>
-          <DropIcon size={26} className="shrink-0 text-primary" />
-          <span className="text-[20px]/7 font-semibold tracking-[-0.2px] whitespace-nowrap">{site.name}</span>
+          {/* Kenneth's logo (it includes the site name): 44px tall on phones, 52px from 640px up. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.webp" width={523} height={168} alt={site.name} className="block h-11 w-auto max-w-full sm:h-13" />
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
           {links.map((l) => (
