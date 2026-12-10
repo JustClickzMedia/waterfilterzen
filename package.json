@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.0",
-    "@fontsource/spline-sans-mono": "^5.3.0",
+    "@fontsource/spline-sans-mono": "^5.3.1",
     "@keystatic/core": "^0.6.10",
     "@keystatic/next": "^5.0.5",
     "@markdoc/markdoc": "^0.4.0",
